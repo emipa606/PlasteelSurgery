@@ -54,8 +54,6 @@ public class BaseAlterBody : Recipe_InstallArtificialBodyPart
                 bill.recipe.GetModExtension<SurgeryDef>().bodyType);
             pawn.Drawer.renderer.SetAllGraphicsDirty();
 
-            //var hediff = HediffMaker.MakeHediff(PS_DefOf.PS_Hediff_HadPlasteelSurgery, pawn, part);
-            //pawn.health.AddHediff(hediff);
             Messages.Message(
                 string.Format("PS_Messages_SurgeryResult_Success".Translate(), billDoer.LabelShort,
                     pawn.LabelShort, "PS_Messages_Surgery_Body".Translate()), new LookTargets(pawn),

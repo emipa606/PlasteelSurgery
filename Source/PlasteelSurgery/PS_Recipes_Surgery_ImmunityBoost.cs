@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -15,13 +14,13 @@ public class PS_Recipes_Surgery_ImmunityBoost : Recipe_Surgery
             yield break;
         }
 
-        var trait = pawn.story?.traits?.allTraits?.Where(x => x.def.defName == "Immunity").FirstOrDefault();
+        var trait = pawn?.story?.traits?.allTraits?.FirstOrDefault(x => x.def.defName == "Immunity");
         if (trait is { Degree: 1 })
         {
             yield break;
         }
 
-        yield return pawn.RaceProps.body.corePart;
+        yield return pawn?.RaceProps.body.corePart;
     }
 
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients,
@@ -36,8 +35,7 @@ public class PS_Recipes_Surgery_ImmunityBoost : Recipe_Surgery
         {
             TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
 
-            var trait = pawn?.story?.traits?.allTraits?.Where(x => x.def.defName == "Immunity")
-                .FirstOrDefault();
+            var trait = pawn?.story?.traits?.allTraits?.FirstOrDefault(x => x.def.defName == "Immunity");
             switch (trait)
             {
                 case { Degree: -1 }:
@@ -55,8 +53,7 @@ public class PS_Recipes_Surgery_ImmunityBoost : Recipe_Surgery
         }
         else
         {
-            var trait = pawn?.story?.traits?.allTraits?.Where(x => x.def.defName == "Immunity")
-                .FirstOrDefault();
+            var trait = pawn?.story?.traits?.allTraits?.FirstOrDefault(x => x.def.defName == "Immunity");
             switch (trait)
             {
                 case { Degree: 1 }:

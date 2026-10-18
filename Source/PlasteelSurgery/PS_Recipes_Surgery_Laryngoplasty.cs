@@ -10,9 +10,9 @@ public class PS_Recipes_Surgery_Laryngoplasty : Recipe_Surgery
     public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
     {
         var hasTrait = pawn?.story?.traits?.allTraits
-            ?.Where(x => x.def == TraitDefOf.AnnoyingVoice || x.def == TraitDefOf.CreepyBreathing).Any() ?? false;
+            ?.Any(x => x.def == TraitDefOf.AnnoyingVoice || x.def == TraitDefOf.CreepyBreathing) ?? false;
         var hasHediff = pawn?.health?.hediffSet.hediffs
-            ?.Where(x => x.def == PS_DefOf.PS_HediffDefs_BotchedLaryngoplasty).Any() ?? false;
+            ?.Any(x => x.def == PS_DefOf.PS_HediffDefs_BotchedLaryngoplasty) ?? false;
 
         Log.Message($"PlasteelSurgery: {pawn?.LabelShort} HasTrait: {hasTrait} HasHediff: {hasHediff}");
 
@@ -21,7 +21,7 @@ public class PS_Recipes_Surgery_Laryngoplasty : Recipe_Surgery
             yield break;
         }
 
-        var part = pawn.RaceProps?.body?.GetPartsWithDef(recipe.appliedOnFixedBodyParts.First())?.FirstOrDefault();
+        var part = pawn?.RaceProps?.body?.GetPartsWithDef(recipe.appliedOnFixedBodyParts[0])?.FirstOrDefault();
         if (part == null)
         {
             yield break;
